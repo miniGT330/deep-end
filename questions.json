@@ -1,5 +1,888 @@
 [
-{"q":"Name a country in South America","answers":{"Brazil":10,"Argentina":15,"Colombia":25,"Peru":30,"Chile":30,"Venezuela":40,"Ecuador":50,"Bolivia":60,"Uruguay":70,"Paraguay":80,"Guyana":90,"Suriname":100}},
-{"q":"Name a fruit","answers":{"apple":5,"banana":5,"orange":10,"mango":25,"kiwi":30,"papaya":60,"lychee":70,"guava":70,"persimmon":90,"rambutan":100}},
-{"q":"Name a planet","answers":{"Mars":10,"Earth":20,"Jupiter":25,"Saturn":30,"Venus":40,"Neptune":60,"Uranus":60,"Mercury":70}}
+ {
+  "q": "Name a country with exactly four letters",
+  "answers": {
+   "Cuba": 10,
+   "Iran": 10,
+   "Iraq": 15,
+   "Peru": 15,
+   "Chad": 30,
+   "Fiji": 35,
+   "Mali": 45,
+   "Laos": 60,
+   "Oman": 70,
+   "Togo": 90
+  }
+ },
+ {
+  "q": "Name a landlocked country in Africa",
+  "answers": {
+   "Chad": 10,
+   "Uganda": 15,
+   "Ethiopia": 15,
+   "Mali": 20,
+   "Niger": 30,
+   "Zimbabwe": 30,
+   "Rwanda": 35,
+   "Zambia": 40,
+   "Botswana": 45,
+   "Malawi": 55,
+   "South Sudan": 55,
+   "Burkina Faso": 65,
+   "Burundi": 70,
+   "Lesotho": 75,
+   "Central African Republic": 85,
+   "Eswatini": 100
+  }
+ },
+ {
+  "q": "Name a capital city starting with B",
+  "answers": {
+   "Berlin": 5,
+   "Bangkok": 10,
+   "Beijing": 10,
+   "Brussels": 20,
+   "Budapest": 25,
+   "Buenos Aires": 30,
+   "Bogota": 40,
+   "Belgrade": 45,
+   "Bucharest": 45,
+   "Beirut": 45,
+   "Bern": 55,
+   "Brasilia": 55,
+   "Bratislava": 60,
+   "Baku": 65,
+   "Bridgetown": 75,
+   "Bishkek": 80,
+   "Bamako": 80,
+   "Belmopan": 85,
+   "Banjul": 90,
+   "Bujumbura": 90,
+   "Bangui": 95,
+   "Basseterre": 100
+  }
+ },
+ {
+  "q": "Name a chemical element whose symbol is a single letter",
+  "answers": {
+   "Oxygen": 5,
+   "Hydrogen": 10,
+   "Carbon": 10,
+   "Nitrogen": 20,
+   "Potassium": 30,
+   "Sulfur": 35,
+   "Sulphur": 35,
+   "Iodine": 45,
+   "Uranium": 45,
+   "Phosphorus": 50,
+   "Fluorine": 55,
+   "Boron": 60,
+   "Tungsten": 75,
+   "Vanadium": 85,
+   "Yttrium": 100
+  }
+ },
+ {
+  "q": "Name a London Underground line",
+  "answers": {
+   "Central": 10,
+   "Northern": 15,
+   "Victoria": 20,
+   "Piccadilly": 25,
+   "Jubilee": 30,
+   "District": 40,
+   "Circle": 40,
+   "Bakerloo": 55,
+   "Metropolitan": 70,
+   "Hammersmith and City": 85,
+   "Waterloo and City": 100
+  }
+ },
+ {
+  "q": "Name a country that borders Germany",
+  "answers": {
+   "France": 10,
+   "Poland": 15,
+   "Austria": 25,
+   "Netherlands": 30,
+   "Switzerland": 35,
+   "Belgium": 40,
+   "Denmark": 55,
+   "Czech Republic": 70,
+   "Czechia": 70,
+   "Luxembourg": 100
+  }
+ },
+ {
+  "q": "Name a Shakespeare tragedy",
+  "answers": {
+   "Romeo and Juliet": 5,
+   "Macbeth": 10,
+   "Hamlet": 15,
+   "Othello": 30,
+   "King Lear": 35,
+   "Julius Caesar": 50,
+   "Antony and Cleopatra": 65,
+   "Titus Andronicus": 75,
+   "Coriolanus": 85,
+   "Timon of Athens": 100
+  }
+ },
+ {
+  "q": "Name a letter of the Greek alphabet",
+  "answers": {
+   "alpha": 5,
+   "beta": 10,
+   "omega": 15,
+   "delta": 15,
+   "gamma": 20,
+   "pi": 20,
+   "sigma": 30,
+   "theta": 35,
+   "lambda": 40,
+   "epsilon": 45,
+   "mu": 50,
+   "phi": 50,
+   "psi": 60,
+   "rho": 60,
+   "tau": 60,
+   "kappa": 65,
+   "zeta": 70,
+   "chi": 70,
+   "eta": 75,
+   "iota": 80,
+   "nu": 80,
+   "omicron": 85,
+   "xi": 90,
+   "upsilon": 100
+  }
+ },
+ {
+  "q": "Name a moon of Saturn",
+  "answers": {
+   "Titan": 5,
+   "Enceladus": 25,
+   "Rhea": 35,
+   "Mimas": 45,
+   "Iapetus": 55,
+   "Dione": 60,
+   "Tethys": 65,
+   "Hyperion": 75,
+   "Phoebe": 80,
+   "Pan": 85,
+   "Atlas": 90,
+   "Janus": 90,
+   "Prometheus": 95,
+   "Pandora": 100
+  }
+ },
+ {
+  "q": "Name a bone in the human body",
+  "answers": {
+   "skull": 5,
+   "femur": 10,
+   "rib": 10,
+   "humerus": 25,
+   "tibia": 25,
+   "pelvis": 25,
+   "fibula": 35,
+   "clavicle": 40,
+   "radius": 40,
+   "ulna": 45,
+   "patella": 50,
+   "scapula": 50,
+   "sternum": 50,
+   "mandible": 55,
+   "coccyx": 60,
+   "sacrum": 70,
+   "stapes": 75,
+   "incus": 85,
+   "malleus": 85,
+   "hyoid": 90,
+   "talus": 90,
+   "vomer": 100
+  }
+ },
+ {
+  "q": "Name a country with exactly five letters",
+  "answers": {
+   "China": 10,
+   "India": 10,
+   "Japan": 10,
+   "Spain": 10,
+   "Italy": 10,
+   "Egypt": 30,
+   "Chile": 30,
+   "Kenya": 30,
+   "Nepal": 55,
+   "Ghana": 55,
+   "Qatar": 55,
+   "Syria": 55,
+   "Libya": 55,
+   "Malta": 55,
+   "Sudan": 55,
+   "Yemen": 75,
+   "Haiti": 75,
+   "Niger": 75,
+   "Samoa": 75,
+   "Tonga": 75,
+   "Gabon": 75,
+   "Benin": 95,
+   "Nauru": 95,
+   "Palau": 95
+  }
+ },
+ {
+  "q": "Name a US state beginning with M",
+  "answers": {
+   "Michigan": 10,
+   "Massachusetts": 10,
+   "Maine": 30,
+   "Maryland": 30,
+   "Mississippi": 55,
+   "Minnesota": 55,
+   "Missouri": 75,
+   "Montana": 95
+  }
+ },
+ {
+  "q": "Name a wife of Henry VIII",
+  "answers": {
+   "Anne Boleyn": 10,
+   "Catherine of Aragon": 30,
+   "Jane Seymour": 55,
+   "Anne of Cleves": 75,
+   "Catherine Howard": 75,
+   "Catherine Parr": 95
+  }
+ },
+ {
+  "q": "Name one of Snow White's seven dwarfs (Disney)",
+  "answers": {
+   "Grumpy": 10,
+   "Dopey": 10,
+   "Sleepy": 30,
+   "Happy": 30,
+   "Sneezy": 55,
+   "Doc": 75,
+   "Bashful": 95
+  }
+ },
+ {
+  "q": "Name a street on the UK Monopoly board",
+  "answers": {
+   "Mayfair": 10,
+   "Park Lane": 10,
+   "Old Kent Road": 30,
+   "Oxford Street": 30,
+   "Bond Street": 55,
+   "Regent Street": 55,
+   "Piccadilly": 55,
+   "Trafalgar Square": 55,
+   "Whitechapel Road": 55,
+   "Pall Mall": 75,
+   "Strand": 75,
+   "Fleet Street": 75,
+   "Leicester Square": 75,
+   "Vine Street": 95,
+   "Marlborough Street": 95,
+   "Bow Street": 95,
+   "Northumberland Avenue": 95,
+   "Coventry Street": 95,
+   "Euston Road": 95,
+   "Pentonville Road": 95
+  }
+ },
+ {
+  "q": "Name a Mediterranean island",
+  "answers": {
+   "Sicily": 10,
+   "Ibiza": 10,
+   "Majorca": 10,
+   "Crete": 30,
+   "Cyprus": 30,
+   "Malta": 30,
+   "Sardinia": 55,
+   "Corsica": 55,
+   "Rhodes": 55,
+   "Menorca": 75,
+   "Santorini": 75,
+   "Mykonos": 75,
+   "Corfu": 75,
+   "Lesbos": 95,
+   "Elba": 95,
+   "Gozo": 95,
+   "Formentera": 95
+  }
+ },
+ {
+  "q": "Name a currency",
+  "answers": {
+   "dollar": 10,
+   "pound": 10,
+   "euro": 10,
+   "yen": 30,
+   "rupee": 30,
+   "peso": 30,
+   "franc": 55,
+   "rand": 55,
+   "yuan": 55,
+   "lira": 75,
+   "dirham": 75,
+   "krone": 75,
+   "won": 75,
+   "baht": 95,
+   "zloty": 95,
+   "forint": 95,
+   "shekel": 95,
+   "kwacha": 95
+  }
+ },
+ {
+  "q": "Name a dog breed",
+  "answers": {
+   "labrador": 10,
+   "poodle": 10,
+   "pug": 10,
+   "beagle": 30,
+   "bulldog": 30,
+   "husky": 30,
+   "dalmatian": 55,
+   "whippet": 55,
+   "boxer": 55,
+   "saluki": 75,
+   "basenji": 75,
+   "samoyed": 75,
+   "puli": 95,
+   "otterhound": 95,
+   "azawakh": 95
+  }
+ },
+ {
+  "q": "Name a type of cheese",
+  "answers": {
+   "cheddar": 10,
+   "mozzarella": 10,
+   "brie": 30,
+   "parmesan": 30,
+   "feta": 30,
+   "gouda": 55,
+   "camembert": 55,
+   "halloumi": 55,
+   "gruyere": 75,
+   "stilton": 75,
+   "manchego": 75,
+   "taleggio": 95,
+   "raclette": 95,
+   "roquefort": 95
+  }
+ },
+ {
+  "q": "Name a pasta shape",
+  "answers": {
+   "spaghetti": 10,
+   "penne": 10,
+   "fusilli": 30,
+   "macaroni": 30,
+   "lasagne": 30,
+   "farfalle": 55,
+   "tagliatelle": 55,
+   "rigatoni": 55,
+   "orzo": 75,
+   "conchiglie": 75,
+   "linguine": 75,
+   "orecchiette": 95,
+   "bucatini": 95,
+   "paccheri": 95
+  }
+ },
+ {
+  "q": "Name a bird that cannot fly",
+  "answers": {
+   "penguin": 10,
+   "ostrich": 10,
+   "emu": 30,
+   "kiwi": 30,
+   "dodo": 55,
+   "cassowary": 75,
+   "rhea": 75,
+   "kakapo": 95,
+   "takahe": 95,
+   "weka": 95
+  }
+ },
+ {
+  "q": "Name a gemstone",
+  "answers": {
+   "diamond": 10,
+   "ruby": 10,
+   "emerald": 30,
+   "sapphire": 30,
+   "amethyst": 55,
+   "opal": 55,
+   "topaz": 55,
+   "garnet": 75,
+   "jade": 75,
+   "aquamarine": 75,
+   "tanzanite": 95,
+   "peridot": 95,
+   "spinel": 95
+  }
+ },
+ {
+  "q": "Name a river in Europe",
+  "answers": {
+   "Thames": 10,
+   "Seine": 10,
+   "Danube": 30,
+   "Rhine": 30,
+   "Volga": 55,
+   "Severn": 55,
+   "Loire": 55,
+   "Elbe": 75,
+   "Po": 75,
+   "Tagus": 75,
+   "Vistula": 95,
+   "Dnieper": 95,
+   "Ebro": 95
+  }
+ },
+ {
+  "q": "Name a country in Central America",
+  "answers": {
+   "Panama": 10,
+   "Costa Rica": 30,
+   "Guatemala": 55,
+   "Honduras": 55,
+   "Nicaragua": 75,
+   "El Salvador": 75,
+   "Belize": 95
+  }
+ },
+ {
+  "q": "Name a Greek god or goddess",
+  "answers": {
+   "Zeus": 10,
+   "Poseidon": 30,
+   "Hades": 30,
+   "Athena": 30,
+   "Apollo": 55,
+   "Aphrodite": 55,
+   "Ares": 55,
+   "Hera": 55,
+   "Artemis": 75,
+   "Hermes": 75,
+   "Demeter": 75,
+   "Dionysus": 75,
+   "Hephaestus": 95,
+   "Hestia": 95,
+   "Persephone": 95,
+   "Nemesis": 95
+  }
+ },
+ {
+  "q": "Name a German car brand",
+  "answers": {
+   "BMW": 10,
+   "Volkswagen": 10,
+   "Mercedes": 30,
+   "Audi": 30,
+   "Porsche": 55,
+   "Opel": 75,
+   "Smart": 95,
+   "Maybach": 95
+  }
+ },
+ {
+  "q": "Name a type of tree",
+  "answers": {
+   "oak": 10,
+   "pine": 10,
+   "birch": 30,
+   "willow": 30,
+   "apple": 30,
+   "maple": 55,
+   "beech": 55,
+   "ash": 55,
+   "sycamore": 75,
+   "yew": 75,
+   "cedar": 75,
+   "hornbeam": 95,
+   "larch": 95,
+   "rowan": 95,
+   "baobab": 95
+  }
+ },
+ {
+  "q": "Name a type of cloud",
+  "answers": {
+   "cumulus": 10,
+   "cumulonimbus": 30,
+   "stratus": 30,
+   "cirrus": 55,
+   "nimbus": 55,
+   "stratocumulus": 75,
+   "nimbostratus": 75,
+   "altocumulus": 75,
+   "altostratus": 95,
+   "cirrocumulus": 95,
+   "cirrostratus": 95
+  }
+ },
+ {
+  "q": "Name a sign of the zodiac",
+  "answers": {
+   "Leo": 10,
+   "Aries": 10,
+   "Scorpio": 30,
+   "Virgo": 30,
+   "Cancer": 30,
+   "Libra": 55,
+   "Gemini": 55,
+   "Taurus": 55,
+   "Pisces": 75,
+   "Capricorn": 75,
+   "Sagittarius": 95,
+   "Aquarius": 95
+  }
+ },
+ {
+  "q": "Name a Beatles studio album",
+  "answers": {
+   "Abbey Road": 10,
+   "Sgt Pepper": 30,
+   "Revolver": 30,
+   "Help": 55,
+   "Let It Be": 55,
+   "Rubber Soul": 55,
+   "A Hard Day's Night": 75,
+   "Please Please Me": 75,
+   "With the Beatles": 95,
+   "Beatles for Sale": 95,
+   "Yellow Submarine": 95
+  }
+ },
+ {
+  "q": "Name a children's book author",
+  "answers": {
+   "Roald Dahl": 10,
+   "JK Rowling": 10,
+   "Dr Seuss": 30,
+   "Julia Donaldson": 30,
+   "David Walliams": 30,
+   "Enid Blyton": 55,
+   "Beatrix Potter": 55,
+   "Jacqueline Wilson": 55,
+   "Eric Carle": 75,
+   "AA Milne": 75,
+   "Judith Kerr": 75,
+   "Michael Morpurgo": 75,
+   "Maurice Sendak": 95,
+   "Shirley Hughes": 95,
+   "Oliver Jeffers": 95,
+   "Mem Fox": 95
+  }
+ },
+ {
+  "q": "Name something that has keys but isn't a door",
+  "answers": {
+   "piano": 10,
+   "keyboard": 10,
+   "laptop": 30,
+   "car": 30,
+   "typewriter": 55,
+   "map": 55,
+   "accordion": 75,
+   "calculator": 75,
+   "harpsichord": 95,
+   "cash register": 95,
+   "clarinet": 95
+  }
+ },
+ {
+  "q": "Name a famous fictional mouse",
+  "answers": {
+   "Mickey Mouse": 10,
+   "Jerry": 10,
+   "Minnie Mouse": 30,
+   "Stuart Little": 30,
+   "Speedy Gonzales": 55,
+   "Pinky": 55,
+   "Danger Mouse": 75,
+   "Mighty Mouse": 75,
+   "Reepicheep": 95,
+   "Angelina Ballerina": 95,
+   "Despereaux": 95
+  }
+ },
+ {
+  "q": "Name a fictional detective",
+  "answers": {
+   "Sherlock Holmes": 10,
+   "Poirot": 30,
+   "Scooby Doo": 30,
+   "Miss Marple": 55,
+   "Columbo": 55,
+   "Batman": 55,
+   "Nancy Drew": 75,
+   "Inspector Morse": 75,
+   "Father Brown": 95,
+   "Philip Marlowe": 95,
+   "Jessica Fletcher": 95
+  }
+ },
+ {
+  "q": "Name something with a shell",
+  "answers": {
+   "snail": 10,
+   "egg": 10,
+   "turtle": 30,
+   "tortoise": 30,
+   "crab": 30,
+   "nut": 55,
+   "lobster": 55,
+   "oyster": 55,
+   "armadillo": 75,
+   "prawn": 75,
+   "nautilus": 95,
+   "taco": 95,
+   "barnacle": 95
+  }
+ },
+ {
+  "q": "Name something you find in a junk drawer",
+  "answers": {
+   "batteries": 10,
+   "keys": 30,
+   "pens": 30,
+   "scissors": 30,
+   "tape": 55,
+   "takeaway menu": 55,
+   "rubber bands": 75,
+   "screwdriver": 75,
+   "cork": 95,
+   "birthday candles": 95,
+   "allen key": 95
+  }
+ },
+ {
+  "q": "Name a board game",
+  "answers": {
+   "Monopoly": 10,
+   "chess": 10,
+   "Cluedo": 30,
+   "Scrabble": 30,
+   "Jenga": 55,
+   "Risk": 55,
+   "draughts": 55,
+   "Catan": 75,
+   "Ticket to Ride": 75,
+   "Operation": 75,
+   "Carcassonne": 95,
+   "mahjong": 95,
+   "Pandemic": 95
+  }
+ },
+ {
+  "q": "Name a phobia (the proper word)",
+  "answers": {
+   "arachnophobia": 10,
+   "claustrophobia": 30,
+   "agoraphobia": 55,
+   "acrophobia": 55,
+   "aerophobia": 75,
+   "trypophobia": 75,
+   "nomophobia": 95,
+   "coulrophobia": 95,
+   "ophidiophobia": 95
+  }
+ },
+ {
+  "q": "Name a famous painter",
+  "answers": {
+   "Picasso": 10,
+   "Van Gogh": 10,
+   "Leonardo da Vinci": 30,
+   "Monet": 30,
+   "Michelangelo": 55,
+   "Dali": 55,
+   "Warhol": 55,
+   "Rembrandt": 75,
+   "Frida Kahlo": 75,
+   "Banksy": 75,
+   "Vermeer": 95,
+   "Caravaggio": 95,
+   "Klimt": 95,
+   "Hockney": 95
+  }
+ },
+ {
+  "q": "Name a fairy tale",
+  "answers": {
+   "Cinderella": 10,
+   "Snow White": 30,
+   "Little Red Riding Hood": 30,
+   "Rapunzel": 55,
+   "Hansel and Gretel": 55,
+   "Sleeping Beauty": 55,
+   "Rumpelstiltskin": 75,
+   "The Ugly Duckling": 75,
+   "Thumbelina": 95,
+   "The Princess and the Pea": 95,
+   "Bluebeard": 95
+  }
+ },
+ {
+  "q": "Name a word that rhymes with cat",
+  "answers": {
+   "hat": 10,
+   "bat": 10,
+   "mat": 30,
+   "rat": 30,
+   "sat": 55,
+   "flat": 55,
+   "chat": 75,
+   "splat": 75,
+   "acrobat": 95,
+   "diplomat": 95,
+   "gnat": 95
+  }
+ },
+ {
+  "q": "Name a sweet you'd find in a pick and mix",
+  "answers": {
+   "cola bottles": 10,
+   "fizzy laces": 30,
+   "flying saucers": 30,
+   "gummy bears": 55,
+   "fried eggs": 55,
+   "foam bananas": 75,
+   "shrimps": 75,
+   "aniseed balls": 95,
+   "sherbet pips": 95
+  }
+ },
+ {
+  "q": "Name a type of dance",
+  "answers": {
+   "ballet": 10,
+   "hip hop": 10,
+   "salsa": 30,
+   "tango": 30,
+   "waltz": 55,
+   "breakdance": 55,
+   "foxtrot": 75,
+   "jive": 75,
+   "flamenco": 75,
+   "paso doble": 95,
+   "haka": 95,
+   "quickstep": 95
+  }
+ },
+ {
+  "q": "Name a job where you wear a uniform",
+  "answers": {
+   "police officer": 10,
+   "nurse": 30,
+   "firefighter": 30,
+   "soldier": 55,
+   "pilot": 55,
+   "chef": 55,
+   "postie": 75,
+   "paramedic": 75,
+   "beefeater": 95,
+   "lollipop lady": 95,
+   "bellhop": 95
+  }
+ },
+ {
+  "q": "Name something that comes in pairs",
+  "answers": {
+   "shoes": 10,
+   "socks": 10,
+   "gloves": 30,
+   "earrings": 30,
+   "twins": 55,
+   "chopsticks": 55,
+   "scissors": 75,
+   "glasses": 75,
+   "bookends": 95,
+   "cymbals": 95,
+   "maracas": 95
+  }
+ },
+ {
+  "q": "Name an invention you couldn't live without",
+  "answers": {
+   "phone": 10,
+   "internet": 10,
+   "electricity": 30,
+   "toilet": 30,
+   "car": 55,
+   "fridge": 55,
+   "bed": 55,
+   "washing machine": 75,
+   "glasses": 75,
+   "zip": 95,
+   "penicillin": 95,
+   "can opener": 95
+  }
+ },
+ {
+  "q": "Name a famous duo",
+  "answers": {
+   "Tom and Jerry": 10,
+   "Ant and Dec": 30,
+   "Batman and Robin": 55,
+   "Mario and Luigi": 55,
+   "Laurel and Hardy": 75,
+   "Wallace and Gromit": 75,
+   "Simon and Garfunkel": 95,
+   "Morecambe and Wise": 95
+  }
+ },
+ {
+  "q": "Name something you shouldn't put in a microwave",
+  "answers": {
+   "metal": 10,
+   "foil": 10,
+   "fork": 30,
+   "eggs": 30,
+   "phone": 55,
+   "grapes": 55,
+   "plastic": 75,
+   "cat": 75,
+   "CD": 95,
+   "light bulb": 95,
+   "chillies": 95
+  }
+ },
+ {
+  "q": "Name an animal whose name starts with Q",
+  "answers": {
+   "quail": 10,
+   "quokka": 30,
+   "quoll": 55,
+   "quetzal": 75,
+   "quagga": 95,
+   "queen bee": 95,
+   "quahog": 95
+  }
+ },
+ {
+  "q": "Name something you'd take to a desert island",
+  "answers": {
+   "water": 10,
+   "knife": 30,
+   "food": 30,
+   "boat": 55,
+   "phone": 55,
+   "lighter": 75,
+   "tent": 75,
+   "book": 75,
+   "mirror": 95,
+   "fishing net": 95,
+   "volleyball": 95
+  }
+ }
 ]
