@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep End</title>
+<style>
+body{margin:0;background:#04202f;color:#e4f6f5;font:18px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px}
+h1{font-size:3.2rem;margin:0}
+input,button{font:inherit;width:100%;box-sizing:border-box;padding:14px;margin:6px 0;border-radius:12px;border:2px solid #1d5a70;background:#0a3448;color:inherit}
+button{background:#ff5d8f;border:0;color:#04202f;font-weight:700;cursor:pointer}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:2px solid #1d5a70;padding:8px 0}
+.row button{width:auto;font-size:14px;padding:4px 10px}
+.code{font-size:4rem;letter-spacing:.2em;font-weight:800}
+</style>
+<main id="app"></main>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket=io(),app=document.getElementById('app'),$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let me=localStorage.id||(localStorage.id=Math.random().toString(36).slice(2)),host=false,joined,clock,shown;
+
+function home(msg=''){
+  app.innerHTML=`<h1>Deep End</h1><p>The rarer your answer, the deeper you dive.</p>
+  <input id="code" placeholder="Game code" maxlength="4"><input id="name" placeholder="Your name" maxlength="16">
+  <button id="join">Join game</button><p>${msg}</p><button id="host">Host a new game</button>`;
+  $('join').onclick=()=>join({code:$('code').value,name:$('name').value,id:me});
+  $('host').onclick=()=>{host=true;socket.emit('host')};
+}
+function join(d){socket.emit('join',d,err=>{if(err){joined=null;home(err)}else joined=d})}
+socket.on('connect',()=>{if(joined)join(joined)});
+
+socket.on('room',r=>{
+  const mine=r.players.find(p=>p.id===me),key=r.state+r.round;
+  if(r.state==='question'&&!host&&shown===key&&!mine.done)return; // keep what is being typed
+  shown=key;clearInterval(clock);
+  const board=r.players.map(p=>`<div class="row"><span>${esc(p.name)}${r.state==='reveal'?': '+esc(p.answer||'no answer'):''}</span>
+    ${host&&r.state==='reveal'&&p.answer&&!p.gained?`<button data-a="${esc(p.answer)}">Accept</button>`:''}
+    <b>${r.state==='reveal'?'+'+p.gained+' / ':''}${p.score} m</b></div>`).join('');
+  let h='';
+  if(r.state==='lobby')h=host?`<p>Go to ${esc(location.host)} and enter</p><div class="code">${r.code}</div>${board}<button id="next">Start game</button>`:`<h2>You're in. Watch the host screen.</h2>`;
+  if(r.state==='question'){
+    h=`<p>Round ${r.round} of ${r.total}, <span id="time"></span> seconds left</p><h2>${esc(r.q)}</h2>`;
+    h+=host?`<p>${r.players.filter(p=>p.done).length} of ${r.players.length} answered</p>`
+      :mine.done?'<p>Answer locked in.</p>':'<input id="ans" maxlength="40" autocomplete="off" placeholder="Your rarest answer"><button id="send">Lock in</button>';
+  }
+  if(r.state==='reveal')h=`<h2>${esc(r.q)}</h2>${board}${host?'<button id="next">Continue</button>':''}`;
+  if(r.state==='end')h=`<h1>Final scores</h1>${board}<button onclick="location.reload()">Play again</button>`;
+  app.innerHTML=h;
+  if($('next'))$('next').onclick=()=>socket.emit('next');
+  if($('send')){$('send').onclick=()=>{if($('ans').value.trim())socket.emit('answer',$('ans').value)};$('ans').onkeydown=e=>{if(e.key==='Enter')$('send').click()}}
+  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>socket.emit('accept',b.dataset.a));
+  if($('time')){const end=Date.now()+r.ends,tick=()=>$('time').textContent=Math.max(0,Math.ceil((end-Date.now())/1000));tick();clock=setInterval(tick,500)}
+});
+home();
+</script></html>

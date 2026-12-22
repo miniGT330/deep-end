@@ -1,0 +1,5 @@
+[
+{"q":"Name a country in South America","answers":{"Brazil":10,"Argentina":15,"Colombia":25,"Peru":30,"Chile":30,"Venezuela":40,"Ecuador":50,"Bolivia":60,"Uruguay":70,"Paraguay":80,"Guyana":90,"Suriname":100}},
+{"q":"Name a fruit","answers":{"apple":5,"banana":5,"orange":10,"mango":25,"kiwi":30,"papaya":60,"lychee":70,"guava":70,"persimmon":90,"rambutan":100}},
+{"q":"Name a planet","answers":{"Mars":10,"Earth":20,"Jupiter":25,"Saturn":30,"Venus":40,"Neptune":60,"Uranus":60,"Mercury":70}}
+]
