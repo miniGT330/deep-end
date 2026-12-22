@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep End</title>
+<style>
+body{margin:0;min-height:100vh;background:linear-gradient(#0b6e8f,#063a57 40%,#020b1c) fixed;color:#eafcff;font:18px/1.5 "Trebuchet MS",system-ui,sans-serif;text-align:center}
+main{max-width:640px;margin:auto;padding:24px 16px}
+h1{font-size:3.6rem;margin:0;letter-spacing:-.02em}
+h2{font-size:2rem;line-height:1.2}
+input,button{font:inherit;width:100%;box-sizing:border-box;padding:15px;margin:6px 0;border-radius:40px;border:2px solid #4fd8e8;background:#02182b;color:inherit;text-align:center}
+button{background:#ffd166;border:0;color:#02182b;font-weight:700;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 0;text-align:left}
+.row button{width:auto;font-size:14px;padding:4px 12px}
+.bar{flex-basis:100%;height:10px;border-radius:9px;background:#4fd8e833}
+.bar i{display:block;height:100%;border-radius:9px;background:#4fd8e8}
+#time{font-size:2rem;font-weight:700;color:#ffd166}
+.code{font-size:4rem;letter-spacing:.2em;font-weight:800;color:#ffd166}
+.t{font-size:14px;font-style:normal;border:1px solid #ffd166;color:#ffd166;border-radius:20px;padding:1px 8px}
+select{font:inherit;font-size:14px;border-radius:20px}
+#corner{display:flex;gap:6px;justify-content:flex-end;padding:8px}
+#corner[hidden]{display:none}
+#corner button{width:auto;margin:0;padding:6px 12px;font-size:14px}
+.podium{display:flex;align-items:flex-end;gap:8px;margin:20px 0}
+.step{flex:1;min-width:0;overflow-wrap:anywhere;border-radius:16px 16px 0 0;padding:12px 4px;background:#0b6e8f;animation:rise .7s both}
+.step span{display:block;font-size:2.5rem}
+.s0{height:240px;background:#b8860b;animation-delay:2.6s}
+.s1{height:190px;animation-delay:1.4s}
+.s2{height:150px;animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(80px)}}
+.bit{position:fixed;top:-20px;width:9px;height:14px;pointer-events:none;animation:fall 3s linear both}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#corner{align-items:center}
+#copy{font-size:22px;letter-spacing:.1em;color:#ffd166;margin-right:8px}
+</style>
+<div id="corner" hidden><b id="copy"></b><button id="leave">Leave</button></div>
+<main id="app"></main>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket=io(),app=document.getElementById('app'),$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let me=localStorage.id||(localStorage.id=Math.random().toString(36).slice(2)),host=false,joined,clock,shown;
+const linked=(new URLSearchParams(location.search).get('code')||'').toUpperCase();
+
+function home(msg=''){
+  app.innerHTML=`<h1>Deep End</h1><p>The rarer your answer, the deeper you dive.</p>
+  <input id="name" placeholder="Your name" maxlength="16" value="${esc(localStorage.name||'')}"><input id="code" placeholder="Game code" maxlength="4" autocapitalize="characters" value="${esc(linked)}">
+  <button id="join">Join game</button><p>${msg}</p><button id="host">Host a new game</button>`;
+  $('join').onclick=()=>{localStorage.name=$('name').value;join({code:$('code').value.toUpperCase(),name:$('name').value,id:me})};
+  $('code').oninput=()=>{if($('code').value.length===4&&$('name').value.trim())$('join').click()};
+  $('host').onclick=()=>{host=true;localStorage.game='host';socket.emit('host',me)};
+  $('corner').hidden=true;
+}
+function join(d){socket.emit('join',d,err=>{if(err){joined=null;localStorage.removeItem('game');home(err)}else{joined=d;localStorage.game=JSON.stringify(d)}})}
+socket.on('connect',()=>{
+  const g=localStorage.game;
+  if(g==='host'){host=true;socket.emit('host',me)}
+  else if(g){const d=JSON.parse(g);if(!linked||linked===d.code.toUpperCase())join(d)}
+});
+function corner(code){
+  $('corner').hidden=false;
+  $('copy').textContent='Code: '+code;
+}
+function podium(players){
+  const place=p=>1+players.filter(o=>o.score>p.score).length;
+  const step=(p,i)=>p?`<div class="step s${i}"><span>${['🥇','🥈','🥉'][place(p)-1]}</span><b>${esc(p.name)}</b><div>${p.score} m</div></div>`:'';
+  const rest=players.slice(3).map(p=>`<div class="row"><span>${place(p)}. ${esc(p.name)}</span><b>${p.score} m</b></div>`).join('');
+  const bits=Array.from({length:60},(_,i)=>`<i class="bit" style="left:${Math.random()*100}%;background:hsl(${i*47},90%,65%);animation-delay:${3+Math.random()*2}s"></i>`).join('');
+  return `<h1>And the winner is...</h1><div class="podium">${step(players[1],1)}${step(players[0],0)}${step(players[2],2)}</div>${rest}${bits}`;
+}
+
+socket.on('room',r=>{
+  corner(r.code);
+  const mine=r.players.find(p=>p.id===me),key=r.state+r.round;
+  if(r.state==='question'&&!host&&shown===key&&!mine.done)return; // keep what is being typed
+  shown=key;clearInterval(clock);
+  const board=r.players.map(p=>`<div class="row"><span>${esc(p.name)}${r.state==='reveal'?': '+esc(p.answer||'no answer')+' <em class="t">'+p.tier+'</em>':''}</span>
+    ${host&&r.state==='reveal'&&p.answer&&!p.gained?`<select data-a="${esc(p.answer)}"><option>Accept as</option><option value="20">common</option><option value="55">rare</option><option value="80">deep cut</option><option value="100">krillion</option></select>`:''}
+    <b>${r.state==='reveal'?'+'+p.gained+' / ':''}${p.score} m</b><div class="bar"><i style="width:${100*p.score/Math.max(1,r.players[0].score)}%"></i></div></div>`).join('');
+  let h='';
+  if(r.state==='lobby')h=host?`<p>Go to ${esc(location.host)} and enter</p><div class="code">${r.code}</div>${board}<button id="next">Start game</button>`:`<h2>You're in. Watch the host screen.</h2>`;
+  if(r.state==='question'){
+    h=`<p>Round ${r.round} of ${r.total}, <span id="time"></span> seconds left</p><h2>${esc(r.q)}</h2>`;
+    h+=host?`<p>${r.players.filter(p=>p.done).length} of ${r.players.length} answered</p>`
+      :mine.done?'<p>Answer locked in.</p>':'<input id="ans" maxlength="40" autocomplete="off" placeholder="Your rarest answer"><button id="send">Lock in</button>';
+  }
+  if(r.state==='reveal')h=`<h2>${esc(r.q)}</h2>${board}${host?'<button id="next">Continue</button>':''}`;
+  if(r.state==='end')h=podium(r.players)+(host?'<button id="again">Play again</button>':'<p>Waiting for the host to play again.</p>');
+  app.innerHTML=h;
+  if($('again'))$('again').onclick=()=>socket.emit('again');
+  if($('next'))$('next').onclick=()=>socket.emit('next');
+  if($('send')){$('send').onclick=()=>{if($('ans').value.trim())socket.emit('answer',$('ans').value)};$('ans').onkeydown=e=>{if(e.key==='Enter')$('send').click()}}
+  app.querySelectorAll('[data-a]').forEach(b=>b.onchange=()=>socket.emit('accept',b.dataset.a,Number(b.value)));
+  if($('time')){const end=Date.now()+r.ends,tick=()=>$('time').textContent=Math.max(0,Math.ceil((end-Date.now())/1000));tick();clock=setInterval(tick,500)}
+});
+$('leave').onclick=()=>{localStorage.removeItem('game');location.href='/'};
+home();
+</script></html>

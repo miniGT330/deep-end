@@ -44,10 +44,13 @@ function next(room){
 
 io.on('connection',socket=>{
   let room,id;
-  socket.on('host',()=>{
-    let code;do code=Math.random().toString(36).slice(2,6).toUpperCase();while(rooms[code]);
-    room=rooms[code]={code,host:socket.id,players:{},state:'lobby',qs:draw(),i:-1,ends:0,accepted:{}};
-    socket.join(code);send(room);
+  socket.on('host',hostId=>{
+    room=Object.values(rooms).find(r=>r.hostId===hostId); // host coming back
+    if(!room){
+      let code;do code=Math.random().toString(36).slice(2,6).toUpperCase();while(rooms[code]);
+      room=rooms[code]={code,hostId,players:{},state:'lobby',qs:draw(),i:-1,ends:0,accepted:{}};
+    }
+    room.host=socket.id;socket.join(room.code);send(room);
   });
   socket.on('join',(d,reply)=>{
     if(typeof reply!=='function')return;
@@ -62,6 +65,11 @@ io.on('connection',socket=>{
   const isHost=()=>room&&room.host===socket.id;
   socket.on('next',()=>{if(isHost()&&(room.state==='lobby'||room.state==='reveal'))next(room);});
   socket.on('accept',(a,v)=>{if(isHost()&&room.state==='reveal'&&[20,55,80,100].includes(v)){room.accepted[norm(a)]=v;score(room);send(room);}});
+  socket.on('again',()=>{
+    if(!isHost()||room.state!=='end')return;
+    for(const p of Object.values(room.players))Object.assign(p,{score:0,answer:null,gained:0});
+    Object.assign(room,{state:'lobby',qs:draw(),i:-1,accepted:{}});send(room);
+  });
   socket.on('answer',a=>{
     const p=room&&room.players[id];
     if(!p||room.state!=='question'||p.answer!==null)return;
